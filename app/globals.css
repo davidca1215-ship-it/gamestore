@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   GameStore — Design System
+   Theme: Gaming Dark
+   ───────────────────────────────────────────── */
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Gaming palette */
+  --color-violet-950: #0d0520;
+  --color-surface-1: #0D0D0F;
+  --color-surface-2: #161618;
+  --color-surface-3: #1E1E22;
+  --color-surface-4: #26262c;
+}
+
+/* Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0D0D0F;
+  color: #F1F1F3;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2e38;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6D28FF;
+}
+
+/* Custom utilities */
+.bg-white\/3 {
+  background-color: rgb(255 255 255 / 0.03);
+}
+
+/* Focus visible ring */
+:focus-visible {
+  outline: 2px solid #6D28FF;
+  outline-offset: 2px;
+}
