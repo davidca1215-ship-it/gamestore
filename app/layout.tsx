@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 import { CartProvider } from '@/context/CartContext'
 import { Header } from '@/components/organisms/Header'
 import { CartSidebar } from '@/components/organisms/CartSidebar'
@@ -14,6 +14,7 @@ const inter = Inter({
 })
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? ''
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? ''
 
 export const metadata: Metadata = {
   title: {
@@ -34,6 +35,8 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={inter.variable}>
+      {/* Google Tag Manager — loaded via @next/third-parties */}
+      {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
       <body className="bg-[#0D0D0F] text-gray-100 min-h-screen flex flex-col antialiased">
         <CartProvider>
           <Header />
